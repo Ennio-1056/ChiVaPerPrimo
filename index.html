@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChiVaPerPrimo 😅</title>
+  <style>
+    :root{
+      --bg:#f6f6f7;
+      --card:#ffffff;
+      --text:#111;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --pill:#fff2cc;
+      --btn:#f3f4f6;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .wrap{
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 22px 14px 40px;
+    }
+    h1{
+      margin: 6px 0 6px;
+      font-size: 44px;
+      letter-spacing:-0.5px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: 20px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .grid{
+      display:grid;
+      gap:12px;
+      grid-template-columns: 1fr 1fr 140px 120px;
+      align-items:end;
+    }
+    label{
+      display:block;
+      font-weight:600;
+      margin:0 0 6px;
+      font-size:16px;
+    }
+    input{
+      width:100%;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      font-size:18px;
+      outline:none;
+      background:#fff;
+    }
+    input:focus{
+      border-color:#cbd5e1;
+      box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+    }
+    button{
+      width:100%;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      font-size:18px;
+      cursor:pointer;
+      background:var(--btn);
+    }
+    button:hover{filter:brightness(.98)}
+    .row2{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      background:var(--pill);
+      border:1px solid #f0d77a;
+      padding:10px 14px;
+      border-radius: 999px;
+      font-size:22px;
+      font-weight:700;
+      min-width: 190px;
+    }
+    .pill small{font-weight:600; font-size:18px}
+    .row2 button{
+      width:auto;
+      min-width: 140px;
+    }
+
+    .card2{
+      margin-top:18px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    h2{
+      margin: 4px 0 14px;
+      font-size: 36px;
+      letter-spacing:-0.3px;
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size:20px;
+    }
+    thead th{
+      text-align:left;
+      padding: 12px 8px;
+      border-bottom: 2px solid var(--line);
+      font-weight:800;
+    }
+    tbody td{
+      padding: 16px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align:middle;
+    }
+    .right{ text-align:right; }
+    .del{
+      width:52px;
+      height:52px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background:#f8fafc;
+      font-size:22px;
+      line-height:1;
+    }
+    .del:hover{background:#eef2f7}
+    .empty{
+      color:var(--muted);
+      padding: 10px 2px;
+      font-size:18px;
+    }
+
+    @media (max-width: 720px){
+      h1{font-size:40px}
+      .sub{font-size:18px}
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .grid .quota{ grid-column: 1 / 2; }
+      .grid .add{ grid-column: 2 / 3; }
+      table{font-size:18px}
+      .pill{font-size:20px}
+    }
+    @media (max-width: 420px){
+      .grid{ grid-template-columns: 1fr; }
+      .grid .quota, .grid .add{ grid-column:auto; }
+      .row2 button{min-width: 120px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ChiVaPerPrimo 😅</h1>
+    <p class="sub">Solo per scherzo tra amici.</p>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="who">Chi scommette</label>
+          <input id="who" placeholder="Es. Ennio" autocomplete="off" />
+        </div>
+        <div>
+          <label for="target">Su chi</label>
+          <input id="target" placeholder="Es. Mario" autocomplete="off" />
+        </div>
+        <div class="quota">
+          <label for="amount">Quota (€)</label>
+          <input id="amount" inputmode="decimal" placeholder="20" />
+        </div>
+        <div class="add">
+          <label>&nbsp;</label>
+          <button id="addBtn">Aggiungi</button>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="pill"><small>Totale:</small> <span id="total">0</span> €</div>
+        <button id="copyBtn">Copia testo</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="card2">
+      <h2>Giocate</h2>
+
+      <div id="empty" class="empty" style="display:none;">
+        Nessuna giocata. Aggiungi la prima 🙂
+      </div>
+
+      <div style="overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Scommettitore</th>
+              <th>Target</th>
+              <th class="right">Quota (€)</th>
+              <th class="right"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ChiVaPerPrimo_v1";
+
+    /** @type {{who:string,target:string,amount:number,ts:number}[]} */
+    let bets = [];
+
+    const elWho = document.getElementById("who");
+    const elTarget = document.getElementById("target");
+    const elAmount = document.getElementById("amount");
+    const elAdd = document.getElementById("addBtn");
+    const elCopy = document.getElementById("copyBtn");
+    const elReset = document.getElementById("resetBtn");
+    const elTbody = document.getElementById("tbody");
+    const elTotal = document.getElementById("total");
+    const elEmpty = document.getElementById("empty");
+
+    function normName(s){
+      return (s || "").trim().replace(/\s+/g, " ");
+    }
+
+    function parseEuro(input){
+      const s = (input || "").trim().replace(",", ".");
+      const n = Number(s);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      return Math.round(n * 100) / 100;
+    }
+
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bets));
+    }
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        bets = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(bets)) bets = [];
+      }catch{
+        bets = [];
+      }
+    }
+
+    function fmtAmount(n){
+      return (Math.round(n*100)/100).toString();
+    }
+
+    function calcTotal(){
+      return Math.round(bets.reduce((sum,b)=>sum + (Number(b.amount)||0), 0) * 100) / 100;
+    }
+
+    function render(){
+      elTbody.innerHTML = "";
+      elEmpty.style.display = bets.length ? "none" : "block";
+
+      for (let i=0; i<bets.length; i++){
+        const b = bets[i];
+
+        const tr = document.createElement("tr");
+
+        const tdWho = document.createElement("td");
+        tdWho.textContent = b.who;
+
+        const tdTarget = document.createElement("td");
+        tdTarget.textContent = b.target;
+
+        const tdAmount = document.createElement("td");
+        tdAmount.className = "right";
+        tdAmount.textContent = fmtAmount(b.amount);
+
+        const tdDel = document.createElement("td");
+        tdDel.className = "right";
+        const btn = document.createElement("button");
+        btn.className = "del";
+        btn.textContent = "X";
+        btn.title = "Elimina";
+        btn.addEventListener("click", () => {
+          bets.splice(i,1);
+          save();
+          render();
+        });
+        tdDel.appendChild(btn);
+
+        tr.appendChild(tdWho);
+        tr.appendChild(tdTarget);
+        tr.appendChild(tdAmount);
+        tr.appendChild(tdDel);
+
+        elTbody.appendChild(tr);
+      }
+
+      elTotal.textContent = fmtAmount(calcTotal());
+    }
+
+    function addBet(){
+      const who = normName(elWho.value);
+      const target = normName(elTarget.value);
+      const amount = parseEuro(elAmount.value);
+
+      if (!who || !target || amount === null){
+        alert("Compila: Chi scommette, Su chi, e una quota valida (>0).");
+        return;
+      }
+
+      bets.unshift({ who, target, amount, ts: Date.now() });
+      save();
+      render();
+
+      elTarget.value = "";
+      elAmount.value = "";
+      elTarget.focus();
+    }
+
+    function buildText(){
+      const total = fmtAmount(calcTotal());
+      const lines = [];
+      lines.push(`ChiVaPerPrimo 😅`);
+      lines.push(`Totale: ${total} €`);
+      lines.push("");
+      for (const b of bets.slice().reverse()){
+        lines.push(`- ${b.who} -> ${b.target}: ${fmtAmount(b.amount)} €`);
+      }
+      return lines.join("\n");
+    }
+
+    async function copyText(){
+      const text = buildText();
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Copiato negli appunti ✅");
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Copiato negli appunti ✅");
+      }
+    }
+
+    function resetAll(){
+      if (!confirm("Sicuro di voler cancellare tutto?")) return;
+      bets = [];
+      save();
+      render();
+      elWho.value = "";
+      elTarget.value = "";
+      elAmount.value = "";
+      elWho.focus();
+    }
+
+    elAdd.addEventListener("click", addBet);
+    elCopy.addEventListener("click", copyText);
+    elReset.addEventListener("click", resetAll);
+
+    [elWho, elTarget, elAmount].forEach(el => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addBet();
+      });
+    });
+
+    load();
+    render();
+  </script>
+</body>
+</html>
